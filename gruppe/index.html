@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0A0A0A">
+<title>Einladung zu Habits</title>
+<meta property="og:title" content="Komm in meine Gruppe bei Habits">
+<meta property="og:description" content="Tippe auf den Link, um beizutreten.">
+<meta property="og:image" content="https://phlp4.github.io/vorschau.png">
+<meta property="og:type" content="website">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center;
+    padding: 24px; background: #0A0A0A; color: #fff; font: 16px/1.45 -apple-system, system-ui, sans-serif; text-align: center; }
+  main { width: 100%; max-width: 380px; }
+  img { width: 100%; height: auto; border-radius: 20px; }
+  p { color: #9A9A9A; margin: 12px 0; }
+  .code { margin: 20px 0 16px; padding: 14px; border: 1px solid #2A2A2A; border-radius: 16px; background: #161616;
+    font-size: 28px; font-weight: 800; letter-spacing: 4px; }
+  .code small { display: block; color: #9A9A9A; font-size: 12px; font-weight: 400; letter-spacing: 0; }
+  a.button { display: block; padding: 15px; border-radius: 26px; background: #FF6B00; color: #0A0A0A;
+    font-size: 17px; font-weight: 700; text-decoration: none; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <img src="../vorschau.png" alt="HI, das Maskottchen von Habits, winkt" width="1200" height="630">
+  <div id="invite" hidden>
+    <div class="code"><small>Einladungscode</small><span id="code"></span></div>
+    <a class="button" id="open" href="#">In Habits öffnen</a>
+    <p>Öffnet sich nichts? Gib den Code in der App ein: Community, Gruppen, Code eingeben.</p>
+  </div>
+  <p id="broken" hidden>Dieser Link ist unvollständig. Bitte lass ihn dir noch mal schicken.</p>
+  <p>Noch keine App? Habits ist gerade im Test. Frag die Person, die dich eingeladen hat, nach einem Zugang.</p>
+</main>
+<script>
+  // Der Code steht hinter dem # und verlässt damit das Handy nicht.
+  function show() {
+    var code = location.hash.slice(1).toUpperCase();
+    var ok = /^[0-9A-F]{8}$/.test(code);
+    document.getElementById('invite').hidden = !ok;
+    document.getElementById('broken').hidden = ok;
+    if (!ok) return;
+    document.getElementById('code').textContent = code;
+    document.getElementById('open').href = 'habitsapp://gruppe/' + code;
+  }
+  addEventListener('hashchange', show);
+  show();
+</script>
+</body>
+</html>

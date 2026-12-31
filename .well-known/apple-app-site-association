@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["JN3QZC79Q4.com.philip.habits"],
+        "components": [{ "/": "/gruppe/*" }]
+      }
+    ]
+  }
+}
